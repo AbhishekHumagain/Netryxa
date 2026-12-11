@@ -1,5 +1,5 @@
-﻿using Static.EntityFrameworkCore.Contracts.Auditing;
-using Static.EntityFrameworkCore.Contracts.Entity;
+using Static.Domain.Contracts.Auditing;
+using Static.Domain.Contracts.Entity;
 using Static.Domain.Enums;
 using System.ComponentModel.DataAnnotations;
 

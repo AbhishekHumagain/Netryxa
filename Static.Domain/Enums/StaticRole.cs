@@ -1,4 +1,4 @@
-namespace Static.Helper.Constants.EnumCollections;
+namespace Static.Domain.Enums;
 
 public enum StaticRole
 {

@@ -1,4 +1,4 @@
-﻿namespace Static.EntityFrameworkCore.Contracts.Entity;
+namespace Static.Domain.Contracts.Entity;
 
 /// <summary>
 /// Represents an entity with a primary key of type <typeparamref name="TPrimaryKey"/>.

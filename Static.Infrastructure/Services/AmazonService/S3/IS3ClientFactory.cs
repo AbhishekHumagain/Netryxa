@@ -1,6 +1,6 @@
 using Amazon.S3;
 
-namespace Static.Application.Common.Interfaces.Shared;
+namespace Static.Infrastructure.Services.AmazonService.S3;
 
 public interface IS3ClientFactory
 {

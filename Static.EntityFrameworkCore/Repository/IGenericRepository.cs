@@ -1,5 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore.Query;
-using Static.EntityFrameworkCore.Contracts.Entity;
+using Microsoft.EntityFrameworkCore.Query;
+using Static.Domain.Contracts.Entity;
 using System.Linq.Expressions;
 
 namespace Static.EntityFrameworkCore.Repository

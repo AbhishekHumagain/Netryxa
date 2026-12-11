@@ -1,4 +1,4 @@
-﻿namespace Static.EntityFrameworkCore.Contracts.Auditing;
+namespace Static.Domain.Contracts.Auditing;
 
 /// <summary>
 /// Marker interface for all auditable types.

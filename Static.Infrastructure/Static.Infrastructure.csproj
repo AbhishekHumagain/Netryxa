@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="AWSSDK.CloudFront"/>
+    <PackageReference Include="AWSSDK.S3"/>
     <PackageReference Include="AWSSDK.Lambda"/>
     <PackageReference Include="AWSSDK.SimpleNotificationService"/>
     <PackageReference Include="AWSSDK.SQS"/>
@@ -27,6 +28,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Static.Application\Static.Application.csproj" />
+    <ProjectReference Include="..\Static.EntityFrameworkCore\Static.EntityFrameworkCore.csproj" />
     <ProjectReference Include="..\Static.Identity\Static.Identity.csproj" />
   </ItemGroup>
 

@@ -1,4 +1,4 @@
-﻿using Static.Helper.Constants.EnumCollections;
+using Static.Domain.Enums;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Static.UserSession.CurrentUser.Guid;

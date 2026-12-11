@@ -15,13 +15,17 @@
 - The local subprocess code runner is disabled by default.
 - MIT licensing, contribution/security instructions, download generation, and portal integration are supplied.
 
+## Dependency boundaries corrected
+
+Domain owns entity/audit contracts and business enums. Application owns identity ports and DTOs, `IUserStore`, and the save-changes port. Identity and persistence adapters implement those ports; the host wires them together. EF pagination execution is separate from query DTOs. Automated graph checks prevent cycles and outward core dependencies. The project generator runs independently of API startup.
+
 ## Fresh database baseline
 
 No seeders, seed data, migration files, or model snapshot are distributed. Startup no longer creates or migrates the application database. Consumers add their domain models and generate their own initial migration; the README documents the commands. Existing database volumes are not modified by this source cleanup.
 
 ## Remaining work before calling this a minimal Clean Architecture framework
 
-1. **Domain boundary:** Domain references EF Core base contracts and helpers with infrastructure dependencies. Move entity/audit contracts into Domain (or a dependency-free primitives project) and make persistence implement those contracts. This requires a coordinated API/migration refactor; it is not safe to claim strict dependency independence yet.
+1. **Shared adapter contracts:** Domain no longer references EF Core or Helper. Application no longer references the Identity or EF adapter projects, directly or transitively. Entity/audit primitives, domain enums, identity ports, and user-store contracts now live inward. EF query execution and S3 client creation live outward. Remaining HTTP/gRPC/AWS-shaped shared contracts and the legacy helper project need modularization. See [the architecture diagrams and migration notes](ARCHITECTURE.md).
 2. **Remaining legacy adapters:** Playground, UML, SRS, WBS models/mappings, all inherited migrations/snapshots, and all seeders/seed content have been removed. Legacy educational-service filters/events and optional cloud adapters still need a separate modularization review.
 3. **Authorization tests:** Add end-to-end Keycloak login, refresh, revocation, role/audience rejection, and cross-user resource access tests against isolated services. Legacy symmetric-token configuration remains registered for compatibility; retire it after consumers migrate.
 4. **Infrastructure options:** Cloud, RabbitMQ, email, Hangfire, and legacy encryption are configured even when unused. Replace static configuration with validated typed options and explicit module registration. Avoid requiring unrelated secrets at startup.

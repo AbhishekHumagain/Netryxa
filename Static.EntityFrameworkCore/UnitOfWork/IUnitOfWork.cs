@@ -1,6 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
-using Static.EntityFrameworkCore.Contracts.Entity;
+using Static.Domain.Contracts.Entity;
 using Static.EntityFrameworkCore.Repository;
 using IsolationLevel = System.Data.IsolationLevel;
 

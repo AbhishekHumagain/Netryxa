@@ -1,21 +1,10 @@
-﻿using Static.Helper.Constants.EnumCollections;
-using Microsoft.EntityFrameworkCore;
-using Newtonsoft.Json;
-using Static.Domain.Entities;
+using Static.Domain.Enums;
 
 
 namespace Static.Domain.Utils;
 
 public static class StaticUtlExtensions
 {
-    public static async Task<T?> DeserializeDefaultSetting<T>(this IQueryable<DefaultSetting> defaultSetting,
-        string staticSettings) where T : class
-    {
-        var value = await defaultSetting.FirstOrDefaultAsync(x => x.Name.ToLower() == staticSettings.ToLower());
-        if (value is null) return null;
-        return JsonConvert.DeserializeObject<T>(value?.Value!)!;
-    }
-    
     public static StaticRole GetRoleEnum(string roleName) =>
         Enum.TryParse<StaticRole>(roleName, out var role)
             ? role

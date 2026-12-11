@@ -1,6 +1,6 @@
-using Static.Identity.Models;
+using Static.Application.Common.Identity;
 
-namespace Static.Identity.Services;
+namespace Static.Application.Common.Identity;
 
 /// <summary>
 /// OIDC operations against the Keycloak realm: login, logout, token refresh, userinfo,

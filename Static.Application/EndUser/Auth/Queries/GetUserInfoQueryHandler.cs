@@ -1,4 +1,4 @@
-using Static.Identity.Services;
+using Static.Application.Common.Identity;
 using Static.MediatR.Query;
 using Static.Results;
 

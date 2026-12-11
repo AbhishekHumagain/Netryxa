@@ -1,5 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore.ChangeTracking;
-using Static.EntityFrameworkCore.Contracts.Entity;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Static.Domain.Contracts.Entity;
 
 namespace Static.EntityFrameworkCore.Extensions;
 

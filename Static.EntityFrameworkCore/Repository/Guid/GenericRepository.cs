@@ -1,5 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Static.EntityFrameworkCore.Contracts.Entity;
+using Microsoft.EntityFrameworkCore;
+using Static.Domain.Contracts.Entity;
 
 namespace Static.EntityFrameworkCore.Repository.Guid;
 

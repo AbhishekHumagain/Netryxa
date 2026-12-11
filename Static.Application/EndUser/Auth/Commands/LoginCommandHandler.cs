@@ -1,6 +1,5 @@
 using MediatR;
-using Static.Identity.Models;
-using Static.Identity.Services;
+using Static.Application.Common.Identity;
 using Static.MediatR.Command;
 using Static.Results;
 

@@ -1,5 +1,4 @@
-﻿using Static.Helper.Constants;
-using Static.Helper.Constants.EnumCollections;
+using Static.Domain.Enums;
 using Static.Domain.Common;
 using System.ComponentModel.DataAnnotations;
 
@@ -16,10 +15,10 @@ public class User : BaseAuditableEntity
     public string? NickName { get; set; }
     public string? PhotoUrl { get; set; }
     public bool TwoFactorEnabled { get; set; }
-    public StaticConstants.Localization Localization { get; set; } = StaticConstants.Localization.English;
+    public UserLocalization Localization { get; set; } = UserLocalization.English;
     public StaticRole Role { get; set; }
-    public StaticConstants.Status Status { get; set; } = StaticConstants.Status.Active;
-    public StaticConstants.UserMode UserMode { get; set; } = StaticConstants.UserMode.FullVersion;
+    public UserStatus Status { get; set; } = UserStatus.Active;
+    public UserMode UserMode { get; set; } = UserMode.FullVersion;
     public bool ForcePasswordUpdate { get; set; }
     public bool IsEmailConfirmed { get; set; }
     public bool IsPushNotificationEnabled {  get; set; }

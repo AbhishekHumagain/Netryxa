@@ -1,3 +1,4 @@
+using Static.Application.Common.Identity;
 using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authentication.JwtBearer;

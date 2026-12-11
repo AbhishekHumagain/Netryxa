@@ -1,4 +1,4 @@
-﻿namespace Static.EntityFrameworkCore.Contracts.Auditing;
+namespace Static.Domain.Contracts.Auditing;
 
 /// <summary>
 /// Represents an entity that supports soft deletion by marking it as deleted without physically removing it from the database.

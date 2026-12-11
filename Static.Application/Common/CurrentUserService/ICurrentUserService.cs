@@ -1,4 +1,4 @@
-﻿using Static.Helper.Constants.EnumCollections;
+using Static.Domain.Enums;
 
 namespace Static.Application.Common.CurrentUserService;
 

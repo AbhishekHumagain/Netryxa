@@ -3,8 +3,8 @@ using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Static.Domain.Entities;
-using Static.EntityFrameworkCore.Repository.Guid;
-using Static.Helper.Constants.EnumCollections;
+using Static.Application.Common.Interfaces;
+using Static.Domain.Enums;
 
 namespace Static.Application.Common.UserSync;
 
@@ -15,7 +15,7 @@ namespace Static.Application.Common.UserSync;
 /// CreatorUserId on content — so audit relationships line up.
 /// </summary>
 internal sealed class UserSyncService(
-    IGenericRepository<User> userRepo,
+    IUserStore userRepo,
     ILogger<UserSyncService> logger) : IUserSyncService
 {
     // Priority order used when a token carries more than one recognised app role.
@@ -34,11 +34,11 @@ internal sealed class UserSyncService(
             if (!Guid.TryParse(claims.Sub, out var userId))
                 return;
 
-            var existing = await userRepo.SingleOrDefaultAsync(u => u.Id == userId, cancellationToken: cancellationToken);
+            var existing = await userRepo.FindByIdAsync(userId, cancellationToken);
 
             if (existing is null)
             {
-                await userRepo.InsertAsync(new User
+                await userRepo.AddAsync(new User
                 {
                     Id           = userId,
                     FullName     = claims.FullName,

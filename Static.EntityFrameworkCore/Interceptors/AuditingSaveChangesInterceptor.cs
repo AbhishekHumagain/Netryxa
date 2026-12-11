@@ -1,9 +1,9 @@
-﻿using Static.DateTimeProvider;
+using Static.DateTimeProvider;
 using Static.EntityFrameworkCore.Extensions;
 using Static.UserSession.CurrentUser.Service;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
-using Static.EntityFrameworkCore.Contracts.Auditing;
+using Static.Domain.Contracts.Auditing;
 
 namespace Static.EntityFrameworkCore.Interceptors
 {

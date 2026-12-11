@@ -1,7 +1,7 @@
 using System.Net.Http.Headers;
 using System.Text.Json;
 using Microsoft.Extensions.Options;
-using Static.Identity.Models;
+using Static.Application.Common.Identity;
 using Static.Identity.Options;
 
 namespace Static.Identity.Services;

@@ -1,3 +1,4 @@
+using Static.Application.Common.Identity;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text;

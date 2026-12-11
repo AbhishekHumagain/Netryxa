@@ -37,10 +37,12 @@ dotnet ef database update --project Static.Infrastructure --startup-project Stat
 
 Use your renamed project prefix in these paths after downloading. Commit the resulting migration and snapshot to your own repository. `/health/live` is available before database setup; `/health/ready` checks database connectivity, not whether your application schema has been applied. Existing database volumes are retained; removing source migrations does not alter an existing database.
 
+See the [architecture diagrams](docs/ARCHITECTURE.md) for project dependencies, runtime request flow, and the separate download service.
+
 ## Extend the application
 
-- `Static.Domain`: entities and domain events. Currently shares EF persistence base abstractions; see audit.
-- `Static.Application`: commands, queries, handlers, validators, and application contracts.
+- `Static.Domain`: entities, domain events, business enums, and provider-independent entity/audit contracts.
+- `Static.Application`: commands, queries, handlers, validators, and identity/persistence ports.
 - `Static.Infrastructure`: EF Core/PostgreSQL persistence, identity wiring, external adapters.
 - `Static.API`: HTTP/gRPC entry points, authentication, error responses, OpenAPI.
 - `Static.MediatR`: reusable pipeline behaviors.

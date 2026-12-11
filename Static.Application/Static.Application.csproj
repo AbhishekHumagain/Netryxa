@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -9,8 +9,6 @@
 
   <ItemGroup>
     <PackageReference Include="AutoMapper"/>
-    <PackageReference Include="AWSSDK.Core"/>
-    <PackageReference Include="AWSSDK.S3"/>
     <PackageReference Include="ClosedXML"/>
     <PackageReference Include="Dapper"/>
     <PackageReference Include="FluentValidation"/>
@@ -20,7 +18,6 @@
     <PackageReference Include="Grpc.Tools"/>
     <PackageReference Include="HtmlSanitizer"/>
     <PackageReference Include="MediatR"/>
-    <PackageReference Include="Microsoft.EntityFrameworkCore"/>
     <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions"/>
     <PackageReference Include="Microsoft.Extensions.Localization"/>
     <PackageReference Include="Newtonsoft.Json"/>
@@ -31,7 +28,6 @@
     <ProjectReference Include="..\Static.Cryptography\Static.Cryptography.csproj" />
     <ProjectReference Include="..\Static.Domain\Static.Domain.csproj" />
     <ProjectReference Include="..\Static.Helper\Static.Helper.csproj" />
-    <ProjectReference Include="..\Static.Identity\Static.Identity.csproj" />
     <ProjectReference Include="..\Static.MediatR\Static.MediatR.csproj" />
     <ProjectReference Include="..\Static.Protos\Static.Protos.csproj" />
     <ProjectReference Include="..\Static.QueryUtils\Static.QueryUtils.csproj" />

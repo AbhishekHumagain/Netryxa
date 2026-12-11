@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Static.Identity.Models;
+namespace Static.Application.Common.Identity;
 
 public sealed record TokenResponse
 {

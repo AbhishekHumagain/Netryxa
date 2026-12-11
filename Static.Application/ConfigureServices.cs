@@ -2,7 +2,6 @@
 using System.Reflection;
 using FluentValidation;
 using Static.Application.Common.CurrentUserService;
-using Static.MediatR.Behaviours.AntiXss;
 using Static.MediatR.Behaviours.Cache;
 using Static.MediatR.Behaviours.Cache.KeyGenerator;
 using Static.MediatR.Behaviours.Logging;
@@ -45,7 +44,6 @@ public static class ConfigureServices
         services.AddBaseCurrentUserService();
         services.AddGuidBasedCurrentUserService();
         
-        services.AddDistributedMemoryCache();
         services.AddCacheKeyGenerator();
 
         services.AddUserSyncService();

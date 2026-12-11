@@ -1,9 +1,9 @@
-﻿using Static.EntityFrameworkCore.Contracts.Auditing;
-using Static.EntityFrameworkCore.Contracts.Auditing.Default;
-using Static.EntityFrameworkCore.Contracts.Entity;
+using Static.Domain.Contracts.Auditing;
+using Static.Domain.Contracts.Auditing.Default;
+using Static.Domain.Contracts.Entity;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Static.EntityFrameworkCore.Contracts
+namespace Static.Domain.Contracts
 {
     /// <summary>
     /// Represents a base class for entities that support auditing for creation, modification, and deletion operations.

@@ -1,6 +1,6 @@
-﻿using Static.EntityFrameworkCore.Contracts.Entity;
+using Static.Domain.Contracts.Entity;
 
-namespace Static.EntityFrameworkCore.Contracts.Auditing;
+namespace Static.Domain.Contracts.Auditing;
 
 /// <summary>
 /// Represents an entity that tracks the modification time and the ID of the user who last modified the entity.

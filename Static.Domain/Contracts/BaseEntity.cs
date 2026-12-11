@@ -1,6 +1,6 @@
-﻿using Static.EntityFrameworkCore.Contracts.Entity;
+using Static.Domain.Contracts.Entity;
 
-namespace Static.EntityFrameworkCore.Contracts;
+namespace Static.Domain.Contracts;
 
 /// <summary>
 /// Base class for entities with a primary key of type <typeparamref name="TPrimaryKey"/>.

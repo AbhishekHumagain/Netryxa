@@ -1,4 +1,4 @@
-namespace Static.Identity.Services;
+namespace Static.Application.Common.Identity;
 
 /// <summary>
 /// Admin-level operations against the Keycloak Admin REST API:

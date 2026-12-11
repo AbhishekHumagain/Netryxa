@@ -1,4 +1,4 @@
-﻿using Static.EntityFrameworkCore.Contracts.Auditing.Default;
+using Static.Domain.Contracts.Auditing.Default;
 
 namespace Static.Domain.Common;
 

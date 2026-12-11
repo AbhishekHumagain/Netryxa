@@ -1,4 +1,4 @@
-using Static.Helper.Constants.EnumCollections;
+using Static.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;

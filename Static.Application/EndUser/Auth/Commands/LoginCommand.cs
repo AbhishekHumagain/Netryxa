@@ -1,5 +1,5 @@
 using FluentValidation;
-using Static.Identity.Models;
+using Static.Application.Common.Identity;
 using Static.MediatR.Command;
 
 namespace Static.Application.EndUser.Auth.Commands;

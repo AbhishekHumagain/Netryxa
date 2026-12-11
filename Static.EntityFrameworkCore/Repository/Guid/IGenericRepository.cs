@@ -1,4 +1,4 @@
-﻿using Static.EntityFrameworkCore.Contracts.Entity;
+using Static.Domain.Contracts.Entity;
 
 namespace Static.EntityFrameworkCore.Repository.Guid;
 

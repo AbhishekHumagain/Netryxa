@@ -1,5 +1,4 @@
-﻿using Static.QueryUtils.Pagination.Extensions;
-using Microsoft.EntityFrameworkCore;
+using Static.QueryUtils.Pagination.Extensions;
 using Static.QueryUtils.Pagination.Filter;
 
 namespace Static.QueryUtils.Pagination;
@@ -41,13 +40,6 @@ public class PaginatedList<T>
         var array = source.ToArray();
         totalItems ??= array.Length;
         var items = filter.ApplyPagingIfEnabled(array);
-        return new(items, filter, totalItems.Value);
-    }
-
-    public static async Task<PaginatedList<T>> CreateAsync(IQueryable<T> source, IPaginationFilter filter, int? totalItems = null, CancellationToken cancellationToken = default)
-    {
-        totalItems ??= await source.CountAsync(cancellationToken);
-        var items = await filter.ApplyPagingIfEnabled(source).ToArrayAsync(cancellationToken);
         return new(items, filter, totalItems.Value);
     }
 

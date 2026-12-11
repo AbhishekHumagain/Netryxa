@@ -5,6 +5,11 @@ using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.DependencyInjection;
+using Static.Application;
+using Static.Application.Common.Identity;
+using Static.Application.Common.Interfaces;
+using Static.Application.EndUser.Auth.Queries;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
@@ -67,6 +72,26 @@ var expectedEntities = new[] { "DefaultSetting", "User", "UserLoginAttempt", "Us
 Require(model.GetEntityTypes().Select(entity => entity.ClrType.Name).Order().SequenceEqual(expectedEntities.Order()),
     "Only reusable identity/settings/notification models belong in the fresh starter");
 Require(model.GetEntityTypes().All(entity => !entity.GetSeedData().Any()), "The starter model must contain no seed records");
+var domainReferences = typeof(Static.Domain.Entities.User).Assembly.GetReferencedAssemblies().Select(reference => reference.Name ?? "").ToArray();
+Require(!domainReferences.Any(name => name.StartsWith("Microsoft.EntityFrameworkCore") || name == "Static.Helper" || name == "Static.Identity"),
+    "Domain must not load persistence or infrastructure helpers");
+var applicationReferences = typeof(Static.Application.ConfigureServices).Assembly.GetReferencedAssemblies().Select(reference => reference.Name ?? "").ToArray();
+Require(!applicationReferences.Any(name => name.StartsWith("Microsoft.EntityFrameworkCore") || name == "Static.EntityFrameworkCore" || name == "Static.Identity"),
+    "Application must depend on ports rather than EF/Keycloak adapters");
+var serviceCollection = new ServiceCollection();
+serviceCollection.AddLogging();
+serviceCollection.AddHttpContextAccessor();
+serviceCollection.AddDistributedMemoryCache();
+serviceCollection.AddApplicationServices();
+var identityPort = new FakeIdentityPort();
+var databasePort = new FakeDatabasePort();
+serviceCollection.AddSingleton<IKeycloakService>(identityPort);
+serviceCollection.AddSingleton<IStaticDbContext>(databasePort);
+using var services = serviceCollection.BuildServiceProvider();
+using var scope = services.CreateScope();
+var queryResult = await scope.ServiceProvider.GetRequiredService<IMediator>().Send(new GetUserInfoQuery("test-token"));
+Require(queryResult.IsSuccess && identityPort.Calls == 1, "Application query must execute using only its identity port");
+Require(databasePort.Saves == 0, "A query must not commit the database");
 Console.WriteLine("All regression checks passed.");
 
 static void Require(bool condition, string message) { if (!condition) throw new Exception(message); }
@@ -77,4 +102,21 @@ sealed class CaptureLogger<T> : ILogger<T>
     public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
     public bool IsEnabled(LogLevel level) => true;
     public void Log<TState>(LogLevel level, EventId id, TState state, Exception? ex, Func<TState, Exception?, string> formatter) => Messages.Add(formatter(state, ex));
+}
+
+sealed class FakeDatabasePort : IStaticDbContext
+{
+    public int Saves { get; private set; }
+    public Task<int> SaveChangesAsync(CancellationToken cancellationToken) { Saves++; return Task.FromResult(0); }
+}
+sealed class FakeIdentityPort : IKeycloakService
+{
+    public int Calls { get; private set; }
+    public Task<Dictionary<string, object>> GetUserInfoAsync(string accessToken, CancellationToken ct = default)
+    { Calls++; return Task.FromResult(new Dictionary<string, object> { ["sub"] = "test-user" }); }
+    public Task<TokenResponse> LoginAsync(string username, string password, CancellationToken ct = default) => throw new NotSupportedException();
+    public Task LogoutAsync(string refreshToken, CancellationToken ct = default) => throw new NotSupportedException();
+    public Task<TokenResponse> RefreshAsync(string refreshToken, CancellationToken ct = default) => throw new NotSupportedException();
+    public Task<string> GetGoogleAuthUrlAsync(string redirectUri, CancellationToken ct = default) => throw new NotSupportedException();
+    public Task<TokenResponse> ExchangeCodeAsync(string code, string redirectUri, CancellationToken ct = default) => throw new NotSupportedException();
 }

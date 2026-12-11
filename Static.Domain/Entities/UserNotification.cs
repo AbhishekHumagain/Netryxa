@@ -1,5 +1,5 @@
-﻿using Static.Domain.Common;
-using Static.Helper.Constants;
+using Static.Domain.Common;
+using Static.Domain.Enums;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -9,7 +9,7 @@ public class UserNotification : BaseAuditableEntity
 {
     [ForeignKey("User")] public Guid UserId { get; set; }
     public virtual User User { get; set; }
-    public StaticConstants.UserNotificationTypes Type { get; set; }
+    public UserNotificationType Type { get; set; }
     public string? Message { get; set; }
     [Required] [StringLength(256)] public string Title { get; set; }
     public string? Payload { get; set; }

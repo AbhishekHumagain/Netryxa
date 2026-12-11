@@ -4,7 +4,7 @@ using Static.API.Controllers.Helper;
 using Static.API.Filter;
 using Static.Application.Backoffice.Users.Commands;
 using Static.Application.Backoffice.Users.Queries;
-using Static.Helper.Constants.EnumCollections;
+using Static.Domain.Enums;
 using Static.Identity.Extensions;
 using ServiceCollectionExtensions = Static.Identity.Extensions.ServiceCollectionExtensions;
 

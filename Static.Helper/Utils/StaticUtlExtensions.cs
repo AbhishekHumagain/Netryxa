@@ -1,8 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using NodaTime;
 using NodaTime.Text;
 using Static.Helper.Constants;
-using Static.Helper.Constants.EnumCollections;
+using Static.Domain.Enums;
 using System.Text.RegularExpressions;
 
 

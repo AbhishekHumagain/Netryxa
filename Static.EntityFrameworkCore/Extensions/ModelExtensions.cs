@@ -1,5 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Static.EntityFrameworkCore.Contracts.Auditing;
+using Microsoft.EntityFrameworkCore;
+using Static.Domain.Contracts.Auditing;
 using System.Linq.Expressions;
 
 namespace Static.EntityFrameworkCore.Extensions

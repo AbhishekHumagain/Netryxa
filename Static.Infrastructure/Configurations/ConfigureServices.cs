@@ -42,6 +42,7 @@ public static class ConfigureServices
         bool isProduction)
     {
         services.AddDateTimeProvider();
+        services.AddDistributedMemoryCache();
 
         #region Service and Connection
 
@@ -124,6 +125,7 @@ public static class ConfigureServices
         #region Scoped
 
         services.AddScoped<AuditingSaveChangesInterceptor>();
+        services.AddScoped<IUserStore, UserStore>();
         services.AddScoped<IStaticDbContext>(provider => provider.GetRequiredService<StaticDbContext>());
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));

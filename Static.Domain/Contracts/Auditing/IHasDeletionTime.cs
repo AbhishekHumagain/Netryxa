@@ -1,4 +1,4 @@
-﻿namespace Static.EntityFrameworkCore.Contracts.Auditing;
+namespace Static.Domain.Contracts.Auditing;
 
 /// <summary>
 /// Represents an entity that tracks its deletion time and supports soft deletion.
