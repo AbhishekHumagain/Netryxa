@@ -68,7 +68,12 @@ public static class SwaggerConfiguration
     /// <param name="configuration"></param>
     public static void UseSwaggerService(this WebApplication app, IConfiguration configuration)
     {
-        if (!app.Environment.IsDevelopment() && !configuration.GetValue<bool>("Swagger:Enabled")) return;
+        if (!app.Environment.IsDevelopment() && !configuration.GetValue<bool>("Swagger:Enabled"))
+        {
+            app.Logger.LogInformation("Swagger is disabled in {Environment}. Use Development or set Swagger:Enabled=true to enable API documentation.", app.Environment.EnvironmentName);
+            return;
+        }
+        app.Logger.LogInformation("Swagger UI is available at /swagger in {Environment}.", app.Environment.EnvironmentName);
 
         app.UseSwagger(opt =>
         {
