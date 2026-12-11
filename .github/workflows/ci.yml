@@ -26,6 +26,8 @@ jobs:
         run: dotnet build Static.sln -c Release --no-restore
       - name: Regression checks
         run: dotnet run --project tests/Static.RegressionTests -c Release
+      - name: Swagger environment startup checks
+        run: python3 tools/check_swagger_startup.py --dll Static.API/bin/Release/net10.0/Static.API.dll
       - name: Generator checks
         run: python3 -m unittest discover -s tools/tests -v
       - name: Generate and build a renamed project
