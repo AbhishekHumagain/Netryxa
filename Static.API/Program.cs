@@ -5,7 +5,6 @@ using Static.Application;
 using Static.Infrastructure.Common.LocalizationExtensions;
 using Static.Infrastructure.Configurations;
 using Static.Infrastructure.Persistence;
-using Static.Infrastructure.Persistence.Configurations;
 using Static.OpenTelemetry.Enums;
 using Static.OpenTelemetry.Extensions;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -15,18 +14,15 @@ using System.Text.Json.Serialization;
 using RouteDataRequestCultureProvider =
     Static.Infrastructure.Common.LocalizationExtensions.RouteDataRequestCultureProvider;
 
+// Host environment is fixed during CreateBuilder; load local settings before that.
+// Rider may use the project directory while the CLI uses the solution directory.
+DotNetEnv.Env.NoClobber().TraversePath().Load();
+
 var builder = WebApplication.CreateBuilder(args);
 var isProduction = builder.Environment.IsProduction();
 
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
-
-builder.WebHost.ConfigureEnvironmentVariablesFromDotEnvFile()
-       .ConfigureAppConfiguration((_, configurationBuilder) =>
-       {
-           configurationBuilder.AddEnvironmentVariables();
-       });
-
 
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 

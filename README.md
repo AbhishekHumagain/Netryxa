@@ -22,6 +22,14 @@ Open `http://localhost:5200/swagger` or `/scalar`, and Keycloak at `http://local
 
 For native API debugging, start dependencies with `docker compose up -d keycloak-db keycloak static-api-db plantuml-server`, then `dotnet run --project Static.API` from the solution root. Environment variables take precedence over `.env`. Do not commit `.env`.
 
+## Running in Rider
+
+Select **Static.API: http** under **.NET Launch Settings Profile**, then run/debug. Swagger opens at `http://localhost:5200/swagger`. The **https** profile serves Swagger at `https://localhost:7200/swagger` and also listens on HTTP port 5200. Use the HTTPS profile with a trusted .NET development certificate.
+
+Both profiles explicitly set Development and their listening ports, so local `.env` Kestrel settings cannot redirect the browser to the wrong port/protocol. `.env` loads before the host is created; when launched from the API directory, the nearest parent `.env` is used if no project-local file exists. Explicit process/profile environment variables take precedence.
+
+If Swagger returns 404, check the startup log for its enabled/disabled message and the hosting environment. Swagger is enabled automatically in Development; other environments require `Swagger__Enabled=true`.
+
 ## Create your database schema
 
 The download contains no migrations, model snapshot, seeders, or sample records. PostgreSQL starts with an empty application database; identity/user and shared notification/settings models remain as reusable building blocks. Add or adapt your own domain models before creating the first migration.
